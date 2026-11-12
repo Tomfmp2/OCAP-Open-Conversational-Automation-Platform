@@ -42,6 +42,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Las citas del asistente quedaban en UTC, a otra hora de la pedida. Ahora la hora se interpreta en la zona de la
   organización; sin zona definida no se agenda, y el asistente propone usar la del equipo si la persona acepta.
 - Una cita sin fecha válida ya no se crea «ahora» en silencio.
+- Los correos del asistente por Gmail llegaban con las cabeceras y el texto codificado a la vista. También se
+  codifican bien los asuntos con tildes.
 - Panel en pantallas pequeñas: inicio, cabeceras del asistente y de conversaciones, zoom de iPhone al tocar un campo y
   enlaces táctiles.
 
