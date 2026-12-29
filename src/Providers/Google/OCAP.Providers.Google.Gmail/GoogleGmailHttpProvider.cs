@@ -28,15 +28,7 @@ public sealed class GoogleGmailHttpProvider : IEmailProvider
         ArgumentNullException.ThrowIfNull(email);
         ArgumentException.ThrowIfNullOrWhiteSpace(email.To);
 
-        var mime = string.Join("\r\n",
-            $"To: {SanitizeHeader(email.To)}",
-            string.IsNullOrWhiteSpace(email.From) ? null : $"From: {SanitizeHeader(email.From)}",
-            $"Subject: {SanitizeHeader(email.Subject)}",
-            "MIME-Version: 1.0",
-            "Content-Type: text/plain; charset=utf-8",
-            "Content-Transfer-Encoding: base64",
-            string.Empty,
-            Convert.ToBase64String(Encoding.UTF8.GetBytes(email.Body ?? string.Empty)));
+        var mime = BuildMime(email);
 
         using var request = await CreateRequestAsync(
             HttpMethod.Post,
@@ -153,6 +145,44 @@ public sealed class GoogleGmailHttpProvider : IEmailProvider
         }
 
         return string.Empty;
+    }
+
+    /// <summary>Mensaje en formato de correo (RFC 5322). Las cabeceras terminan en la primera línea vacía.</summary>
+    public static string BuildMime(EmailMessage email)
+    {
+        // Solo las cabeceras que existen: una línea vacía de más (un remitente sin definir) cortaba las cabeceras ahí
+        // y el asunto, el formato y el cuerpo codificado llegaban como texto del mensaje.
+        var headers = new List<string> { $"To: {SanitizeHeader(email.To)}" };
+        if (!string.IsNullOrWhiteSpace(email.From)) headers.Add($"From: {SanitizeHeader(email.From)}");
+        headers.Add($"Subject: {EncodeHeaderText(SanitizeHeader(email.Subject ?? string.Empty))}");
+        headers.Add("MIME-Version: 1.0");
+        headers.Add("Content-Type: text/plain; charset=utf-8");
+        headers.Add("Content-Transfer-Encoding: base64");
+
+        var body = Convert.ToBase64String(Encoding.UTF8.GetBytes(email.Body ?? string.Empty), Base64FormattingOptions.InsertLineBreaks);
+        return string.Join("\r\n", headers) + "\r\n\r\n" + body;
+    }
+
+    // Una cabecera solo admite ASCII: tildes y eñes van codificadas (RFC 2047), en trozos que no pasen de 75 caracteres.
+    private static string EncodeHeaderText(string value)
+    {
+        if (value.All(c => c is >= ' ' and <= '~')) return value;
+
+        const int BytesPerWord = 39;
+        var words = new List<string>();
+        var chunk = new StringBuilder();
+        foreach (var rune in value.EnumerateRunes())
+        {
+            if (Encoding.UTF8.GetByteCount(chunk.ToString()) + rune.Utf8SequenceLength > BytesPerWord)
+            {
+                words.Add(chunk.ToString());
+                chunk.Clear();
+            }
+            chunk.Append(rune.ToString());
+        }
+        if (chunk.Length > 0) words.Add(chunk.ToString());
+
+        return string.Join("\r\n ", words.Select(w => $"=?UTF-8?B?{Convert.ToBase64String(Encoding.UTF8.GetBytes(w))}?="));
     }
 
     private static string SanitizeHeader(string value) =>
