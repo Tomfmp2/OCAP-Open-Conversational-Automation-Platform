@@ -7,7 +7,7 @@ servidor.**
 
 [![CI](https://github.com/Tomfmp2/OCAP-Open-Conversational-Automation-Platform/actions/workflows/ci.yml/badge.svg)](https://github.com/Tomfmp2/OCAP-Open-Conversational-Automation-Platform/actions/workflows/ci.yml)
 [![Licencia: Apache 2.0](https://img.shields.io/badge/licencia-Apache%202.0-blue.svg)](LICENSE)
-![Versión](https://img.shields.io/badge/versión-1.0.0-2ea44f)
+![Versión](https://img.shields.io/badge/versión-1.1.0-2ea44f)
 ![Plataformas](https://img.shields.io/badge/plataformas-Linux%20%7C%20macOS%20%7C%20WSL2-555)
 
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)

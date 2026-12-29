@@ -1,8 +1,8 @@
-# Estado de OCAP 1.0.0
+# Estado de OCAP 1.1.0
 
-Última actualización: 2026-11-03
+Última actualización: 2026-12-29
 
-OCAP 1.0.0 es el primer lanzamiento público. Se instala con `./ocap install` (o la línea de `install.sh`) y corre
+OCAP 1.1.0 es la segunda versión pública. Se instala con `./ocap install` (o la línea de `install.sh`) y corre
 completo en Docker: panel en `http://localhost:3000` y API en `http://localhost:5000`.
 
 ## Qué está listo

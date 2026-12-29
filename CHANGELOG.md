@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-29
+
+**Al actualizar desde la 1.0.0:** las claves de IA, Google, Telegram y correo que estuvieran en `.env` dejan de llegar al
+servidor. Cópialas antes y ponlas en el panel, en Modelos de IA, Canales y Organización. Lo que ya se configuró desde el
+panel no cambia.
+
 ### Added
 - **Uso de IA**: llamadas, fallos y tokens reales por modelo en las últimas 24 horas, en Modelos de IA.
 - **Otro modelo si falla**: con cuota agotada, caída o más de 60 s de espera, se intenta otro modelo activo del mismo
@@ -24,6 +30,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - La memoria también se extrae de un único mensaje largo.
 - La memoria procesa como mucho 5 conversaciones por organización en cada pasada, para que una sola no gaste la cuota.
 - WebChat avisa en el panel cuando un canal no tiene sitios autorizados.
+
+### Security
+- Next.js 16.5.3 y demás librerías del panel al día: `npm audit` pasa de 13 avisos, dos críticos, a ninguno.
 
 ### Fixed
 - Las subidas se truncaban a 10 MB en el proxy del panel y en Nginx; ahora admiten el tope de cada función.
