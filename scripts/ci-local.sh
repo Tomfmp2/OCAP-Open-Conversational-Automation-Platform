@@ -102,7 +102,8 @@ popd >/dev/null
 
 # --- Dependencias (job "Security & Dependency Scan") ----------------------------------------------
 step "Dependencias NuGet vulnerables"
-vuln="$(dotnet list OCAP.slnx package --vulnerable --include-transitive 2>&1)"
+# En inglés: el texto que se busca abajo cambia con el idioma del equipo.
+vuln="$(DOTNET_CLI_UI_LANGUAGE=en dotnet list OCAP.slnx package --vulnerable --include-transitive 2>&1)"
 if grep -q "has the following vulnerable packages" <<<"$vuln"; then
   echo "$vuln" | grep -A20 "has the following vulnerable packages"
   exit 1
