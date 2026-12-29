@@ -23,6 +23,9 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
 
+# La imagen de Node tarda en traer los parches de Alpine; se aplican aquí los ya publicados.
+RUN apk upgrade --no-cache
+
 # El servidor standalone solo necesita node: se quitan npm, corepack y yarn de la imagen base,
 # que traen dependencias con vulnerabilidades conocidas y no se usan en ejecución.
 RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \

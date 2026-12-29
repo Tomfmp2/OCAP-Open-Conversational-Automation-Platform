@@ -34,6 +34,7 @@ panel no cambia.
 ### Security
 - Next.js 16.5.3 y demás librerías del panel al día: `npm audit` pasa de 13 avisos, dos críticos, a ninguno.
 - `Microsoft.Bcl.Cryptography` 10.0.16 corrige CVE-2026-128145 (denegación de servicio) en la API.
+- La imagen del panel aplica los parches de Alpine al construirse; corrige CVE-2026-124747 en `busybox`.
 
 ### Fixed
 - Las subidas se truncaban a 10 MB en el proxy del panel y en Nginx; ahora admiten el tope de cada función.
